@@ -8,6 +8,7 @@ import {
   EVENT_ROOM_ERROR,
   EVENT_ROOM_UPDATED,
   EVENT_LOBBY_ROOM_LIST,
+  EVENT_CHAT_MESSAGE,
 } from "@gamenest/shared";
 import { GameManager } from "../managers/GameManager";
 import { RoomManager } from "../managers/RoomManager";
@@ -43,6 +44,9 @@ export function registerGameHandlers(io: Server, socket: Socket): void {
         winningLine: room.gameState!.winningLine,
       });
       io.to(roomId).emit(EVENT_ROOM_UPDATED, { room });
+      const resultText = gameResult.winner ? `${gameResult.winner} wins!` : "It's a draw!";
+      const overMsg = RoomManager.addSystemMessage(roomId, `Game over: ${resultText}`);
+      if (overMsg) io.to(roomId).emit(EVENT_CHAT_MESSAGE, overMsg);
     }
   });
 
@@ -78,6 +82,8 @@ export function registerGameHandlers(io: Server, socket: Socket): void {
         requests.clear();
         io.to(roomId).emit(EVENT_GAME_RESTARTED, { gameState: newGame.getState() });
         io.to(roomId).emit(EVENT_ROOM_UPDATED, { room });
+        const restartMsg = RoomManager.addSystemMessage(roomId, "New round started — sides swapped!");
+        if (restartMsg) io.to(roomId).emit(EVENT_CHAT_MESSAGE, restartMsg);
       }
     }
   });

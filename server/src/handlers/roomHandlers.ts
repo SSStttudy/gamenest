@@ -131,6 +131,8 @@ export function registerRoomHandlers(io: Server, socket: Socket): void {
 
         io.to(roomId).emit(EVENT_GAME_STARTED, { gameState: game.getState() });
         io.to(roomId).emit(EVENT_ROOM_UPDATED, { room: currentRoom });
+        const startMsg = RoomManager.addSystemMessage(roomId, "Game started!");
+        if (startMsg) io.to(roomId).emit(EVENT_CHAT_MESSAGE, startMsg);
       }, READY_COUNTDOWN_MS);
 
       readyCountdowns.set(roomId, timer);

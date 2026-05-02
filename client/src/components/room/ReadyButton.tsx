@@ -1,4 +1,5 @@
 import { useRoomStore } from "../../stores/useRoomStore";
+import { useTranslation } from "../../i18n";
 import styles from "../../styles/room.module.css";
 
 export function ReadyButton() {
@@ -6,6 +7,7 @@ export function ReadyButton() {
   const toggleReady = useRoomStore((s) => s.toggleReady);
   const room = useRoomStore((s) => s.currentRoom);
   const myRole = useRoomStore((s) => s.myRole);
+  const { t } = useTranslation();
 
   if (!room || myRole !== "player" || room.status !== "waiting") return null;
 
@@ -14,7 +16,7 @@ export function ReadyButton() {
       className={`${styles.readyBtn} ${isReady ? styles.isReady : styles.notReady}`}
       onClick={toggleReady}
     >
-      {isReady ? "Cancel Ready" : "Ready Up"}
+      {isReady ? t("ready.cancel") : t("ready.start")}
     </button>
   );
 }

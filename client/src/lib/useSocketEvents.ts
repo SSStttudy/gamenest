@@ -1,10 +1,11 @@
-import { useEffect, useRef } from "react";
+import { useEffect } from "react";
 import type { Socket } from "socket.io-client";
 import type { Room, ChatMessage, RoomPlayer, TicTacToeState } from "@gamenest/shared";
 import { useAppStore } from "../stores/useAppStore";
 import { useLobbyStore } from "../stores/useLobbyStore";
 import { useRoomStore } from "../stores/useRoomStore";
 import { useGameStore } from "../stores/useGameStore";
+import { useTranslation } from "../i18n";
 
 export function useSocketEvents() {
   const socket = useAppStore((s) => s.socket);
@@ -18,6 +19,8 @@ export function useSocketEvents() {
   const updatePlayerReady = useRoomStore((s) => s.updatePlayerReady);
   const addPlayer = useRoomStore((s) => s.addPlayer);
   const removePlayer = useRoomStore((s) => s.removePlayer);
+  const addToast = useAppStore((s) => s.addToast);
+  const { t } = useTranslation();
   const {
     updateGameState,
     setMySymbol,
@@ -79,7 +82,7 @@ export function useSocketEvents() {
     });
 
     socket.on("room:error", ({ message }: { message: string }) => {
-      alert(message);
+      addToast(message);
     });
 
     // Chat
@@ -149,7 +152,7 @@ export function useSocketEvents() {
         id: crypto.randomUUID(),
         senderId: "system",
         senderNickname: "System",
-        text: `${nickname} disconnected — waiting to reconnect...`,
+        text: t("system.disconnected", { nickname }),
         timestamp: Date.now(),
         isSystem: true,
       });
@@ -160,7 +163,7 @@ export function useSocketEvents() {
         id: crypto.randomUUID(),
         senderId: "system",
         senderNickname: "System",
-        text: `${nickname} reconnected!`,
+        text: t("system.reconnected", { nickname }),
         timestamp: Date.now(),
         isSystem: true,
       });
@@ -172,7 +175,7 @@ export function useSocketEvents() {
         id: crypto.randomUUID(),
         senderId: "system",
         senderNickname: "System",
-        text: `Game over: ${reason}`,
+        text: t("system.gameOver", { reason }),
         timestamp: Date.now(),
         isSystem: true,
       });

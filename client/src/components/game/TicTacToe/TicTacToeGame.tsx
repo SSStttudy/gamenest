@@ -2,6 +2,7 @@ import { useGameStore } from "../../../stores/useGameStore";
 import { useAppStore } from "../../../stores/useAppStore";
 import { TicTacToeBoard } from "./TicTacToeBoard";
 import { TicTacToeStatus } from "./TicTacToeStatus";
+import { useTranslation } from "../../../i18n";
 import styles from "../../../styles/tic-tac-toe.module.css";
 
 export function TicTacToeGame() {
@@ -16,6 +17,7 @@ export function TicTacToeGame() {
   const restartRequested = useGameStore((s) => s.restartRequested);
   const myId = useAppStore((s) => s.socket?.id);
   const myRole = useGameStore((s) => s.mySymbol);
+  const { t } = useTranslation();
 
   const isMyTurn = mySymbol === currentTurn;
   const canPlay = gamePhase === "playing" && isMyTurn && myRole !== null;
@@ -39,12 +41,12 @@ export function TicTacToeGame() {
           {mySymbol ? (
             <>
               <button className={styles.restartBtn} onClick={requestRestart} disabled={restartRequested}>
-                {restartRequested ? "Waiting for opponent..." : "Play Again"}
+                {restartRequested ? t("game.restartWaiting") : t("game.playAgain")}
               </button>
-              {restartRequested && <p className={styles.waitingOpponent}>Waiting for opponent to agree...</p>}
+              {restartRequested && <p className={styles.waitingOpponent}>{t("game.restartAgree")}</p>}
             </>
           ) : (
-            <p className={styles.waitingOpponent}>Spectating — players can request a rematch</p>
+            <p className={styles.waitingOpponent}>{t("game.spectating")}</p>
           )}
         </div>
       )}

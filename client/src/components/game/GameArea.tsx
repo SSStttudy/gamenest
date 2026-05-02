@@ -1,18 +1,20 @@
 import { useGameStore } from "../../stores/useGameStore";
 import { useRoomStore } from "../../stores/useRoomStore";
 import { TicTacToeGame } from "./TicTacToe/TicTacToeGame";
+import { useTranslation } from "../../i18n";
 import styles from "../../styles/room.module.css";
 
 export function GameArea() {
   const gamePhase = useGameStore((s) => s.gamePhase);
   const countdown = useGameStore((s) => s.countdown);
   const room = useRoomStore((s) => s.currentRoom);
+  const { t } = useTranslation();
 
   if (gamePhase === "countdown") {
     return (
       <div className={styles.gameArea}>
         <div className={styles.countdown}>{countdown}</div>
-        <div className={styles.countdownLabel}>Game starts in...</div>
+        <div className={styles.countdownLabel}>{t("game.countdownLabel")}</div>
       </div>
     );
   }
@@ -31,8 +33,8 @@ export function GameArea() {
     <div className={styles.gameArea}>
       <div className={styles.waitingText}>
         {playerCount < 2
-          ? "Waiting for another player to join..."
-          : "Both players: click Ready to start!"}
+          ? t("game.waitingJoin")
+          : t("game.waitingReady")}
       </div>
     </div>
   );

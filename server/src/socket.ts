@@ -1,6 +1,6 @@
 import { Server } from "socket.io";
 import type { Server as HttpServer } from "http";
-import { EVENT_LOBBY_PLAYER_COUNT, RECONNECT_TIMEOUT_MS } from "@gamenest/shared";
+import { EVENT_LOBBY_PLAYER_COUNT, EVENT_LOBBY_ROOM_LIST, RECONNECT_TIMEOUT_MS } from "@gamenest/shared";
 import { PlayerManager } from "./managers/PlayerManager";
 import { RoomManager } from "./managers/RoomManager";
 import { GameManager } from "./managers/GameManager";
@@ -93,6 +93,19 @@ export function createSocketServer(httpServer: HttpServer): Server {
       io.emit(EVENT_LOBBY_PLAYER_COUNT, PlayerManager.getPlayerCount());
     });
   });
+
+  // Periodic cleanup: delete empty rooms every 30s
+  setInterval(() => {
+    let changed = false;
+    for (const room of RoomManager.getRoomList()) {
+      const fullRoom = RoomManager.getRoom(room.id);
+      if (fullRoom && fullRoom.players.length === 0) {
+        RoomManager.deleteRoom(room.id);
+        changed = true;
+      }
+    }
+    if (changed) io.emit(EVENT_LOBBY_ROOM_LIST, RoomManager.getRoomList());
+  }, 30_000);
 
   return io;
 }

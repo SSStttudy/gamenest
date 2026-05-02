@@ -1,22 +1,24 @@
 import { useLobbyStore } from "../../stores/useLobbyStore";
 import { RoomListItem } from "./RoomListItem";
+import { useTranslation } from "../../i18n";
 import styles from "../../styles/lobby.module.css";
 
 export function RoomList() {
   const rooms = useLobbyStore((s) => s.rooms);
+  const { t } = useTranslation();
 
   if (rooms.length === 0) {
-    return <p className={styles.empty}>No rooms available. Create one to start playing!</p>;
+    return <p className={styles.empty}>{t("roomList.empty")}</p>;
   }
 
   return (
     <table className={styles.roomTable}>
       <thead>
         <tr>
-          <th>Room</th>
-          <th>Game</th>
-          <th>Players</th>
-          <th>Status</th>
+          <th>{t("roomList.room")}</th>
+          <th>{t("roomList.game")}</th>
+          <th>{t("roomList.players")}</th>
+          <th>{t("roomList.status")}</th>
           <th></th>
         </tr>
       </thead>

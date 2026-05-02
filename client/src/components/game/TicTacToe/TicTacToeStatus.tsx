@@ -1,4 +1,5 @@
 import { useGameStore } from "../../../stores/useGameStore";
+import { useTranslation } from "../../../i18n";
 import styles from "../../../styles/tic-tac-toe.module.css";
 
 export function TicTacToeStatus() {
@@ -6,6 +7,7 @@ export function TicTacToeStatus() {
   const mySymbol = useGameStore((s) => s.mySymbol);
   const result = useGameStore((s) => s.result);
   const gamePhase = useGameStore((s) => s.gamePhase);
+  const { t } = useTranslation();
 
   if (gamePhase === "finished") {
     if (!mySymbol) {
@@ -13,19 +15,19 @@ export function TicTacToeStatus() {
       const winner = result === "draw" ? null : result;
       return (
         <div className={`${styles.status} ${styles.spectator}`}>
-          {winner ? `${winner} wins!` : "It's a draw!"}
+          {winner ? t("game.wins", { player: winner }) : t("game.draw")}
         </div>
       );
     }
 
     if (result === "draw") {
-      return <div className={`${styles.status} ${styles.draw}`}>It's a draw!</div>;
+      return <div className={`${styles.status} ${styles.draw}`}>{t("game.draw")}</div>;
     }
 
     const iWon = result === mySymbol;
     return (
       <div className={`${styles.status} ${iWon ? styles.win : styles.lose}`}>
-        {iWon ? "You Win!" : "You Lose!"}
+        {iWon ? t("game.youWin") : t("game.youLose")}
       </div>
     );
   }
@@ -34,7 +36,7 @@ export function TicTacToeStatus() {
   if (!mySymbol) {
     return (
       <div className={`${styles.status} ${styles.spectator}`}>
-        Watching: {currentTurn}'s turn
+        {t("game.spectatingTurn", { player: currentTurn })}
       </div>
     );
   }
@@ -42,7 +44,7 @@ export function TicTacToeStatus() {
   const isMyTurn = currentTurn === mySymbol;
   return (
     <div className={`${styles.status} ${isMyTurn ? styles.yourTurn : styles.opponentTurn}`}>
-      {isMyTurn ? `Your turn (${mySymbol})` : "Opponent's turn..."}
+      {isMyTurn ? t("game.yourTurn", { symbol: mySymbol }) : t("game.opponentTurn")}
     </div>
   );
 }

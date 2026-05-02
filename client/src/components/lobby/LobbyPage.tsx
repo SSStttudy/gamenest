@@ -3,11 +3,13 @@ import { useLobbyStore } from "../../stores/useLobbyStore";
 import { GameCard } from "./GameCard";
 import { RoomList } from "./RoomList";
 import { CreateRoomModal } from "./CreateRoomModal";
+import { useTranslation } from "../../i18n";
 import styles from "../../styles/lobby.module.css";
 
 export function LobbyPage() {
   const [showCreateModal, setShowCreateModal] = useState(false);
   const requestRoomList = useLobbyStore((s) => s.requestRoomList);
+  const { t } = useTranslation();
 
   useEffect(() => {
     requestRoomList();
@@ -15,16 +17,16 @@ export function LobbyPage() {
 
   return (
     <div className={styles.lobby}>
-      <h2 className={styles.sectionTitle}>Games</h2>
+      <h2 className={styles.sectionTitle}>{t("lobby.games")}</h2>
       <div className={styles.gameCards}>
         <GameCard
-          title="Tic-Tac-Toe"
-          description="Classic 2-player strategy game. Get three in a row to win!"
+          title={t("lobby.tictactoe.title")}
+          description={t("lobby.tictactoe.desc")}
           onPlay={() => setShowCreateModal(true)}
         />
       </div>
 
-      <h2 className={styles.sectionTitle}>Rooms</h2>
+      <h2 className={styles.sectionTitle}>{t("lobby.rooms")}</h2>
       <RoomList />
 
       {showCreateModal && <CreateRoomModal onClose={() => setShowCreateModal(false)} />}

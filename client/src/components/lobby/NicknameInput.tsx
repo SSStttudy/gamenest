@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { useAppStore } from "../../stores/useAppStore";
 import { createSocket } from "../../lib/socket";
+import { useTranslation } from "../../i18n";
 import styles from "../../styles/lobby.module.css";
 
 export function NicknameInput() {
@@ -10,6 +11,8 @@ export function NicknameInput() {
   const setSocket = useAppStore((s) => s.setSocket);
   const setConnected = useAppStore((s) => s.setConnected);
   const setView = useAppStore((s) => s.setView);
+  const addToast = useAppStore((s) => s.addToast);
+  const { t } = useTranslation();
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -29,7 +32,7 @@ export function NicknameInput() {
     });
 
     socket.on("connect_error", (err) => {
-      alert(err.message);
+      addToast(err.message);
       setConnecting(false);
     });
 
@@ -39,19 +42,19 @@ export function NicknameInput() {
   return (
     <div className={styles.container}>
       <form className={styles.card} onSubmit={handleSubmit}>
-        <h1 className={styles.title}>GameNest</h1>
-        <p className={styles.subtitle}>Enter your nickname to start playing</p>
+        <h1 className={styles.title}>{t("app.title")}</h1>
+        <p className={styles.subtitle}>{t("app.subtitle")}</p>
         <input
           className={styles.input}
           type="text"
-          placeholder="Your nickname..."
+          placeholder={t("nickname.placeholder")}
           value={input}
           onChange={(e) => setInput(e.target.value)}
           maxLength={20}
           autoFocus
         />
         <button className={styles.submitBtn} type="submit" disabled={!input.trim() || connecting}>
-          {connecting ? "Connecting..." : "Enter"}
+          {connecting ? t("nickname.connecting") : t("nickname.enter")}
         </button>
       </form>
     </div>
