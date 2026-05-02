@@ -1,0 +1,209 @@
+.roomLayout {
+  display: grid;
+  grid-template-columns: 200px 1fr 280px;
+  gap: 16px;
+  height: calc(100vh - 56px);
+  padding: 16px;
+}
+
+@media (max-width: 768px) {
+  .roomLayout {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto 1fr auto;
+    height: auto;
+  }
+}
+
+/* Player list panel */
+.playerPanel {
+  background: var(--color-surface);
+  border-radius: var(--radius-lg);
+  padding: 16px;
+  overflow-y: auto;
+}
+
+.panelTitle {
+  font-size: 13px;
+  font-weight: 600;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+  margin-bottom: 12px;
+}
+
+.playerItem {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 0;
+  font-size: 14px;
+}
+
+.playerName {
+  flex: 1;
+  font-weight: 500;
+}
+
+.readyBadge {
+  font-size: 11px;
+  padding: 2px 6px;
+  border-radius: 999px;
+}
+
+.readyBadge.ready {
+  background: rgba(34, 197, 94, 0.15);
+  color: var(--color-success);
+}
+
+.readyBadge.notReady {
+  background: rgba(148, 163, 184, 0.15);
+  color: var(--color-text-muted);
+}
+
+.hostIcon {
+  font-size: 11px;
+  color: var(--color-warning);
+}
+
+.spectatorBadge {
+  font-size: 11px;
+  color: var(--color-text-muted);
+  font-style: italic;
+}
+
+.readyBtn {
+  width: 100%;
+  margin-top: 16px;
+  padding: 10px;
+  border-radius: var(--radius);
+  font-weight: 600;
+  font-size: 14px;
+  transition: all 0.15s ease;
+}
+
+.readyBtn.notReady {
+  background: var(--color-surface-hover);
+  color: var(--color-text);
+  border: 1px solid var(--color-border);
+}
+
+.readyBtn.isReady {
+  background: var(--color-success);
+  color: white;
+}
+
+.leaveBtn {
+  width: 100%;
+  margin-top: 8px;
+  padding: 8px;
+  border-radius: var(--radius);
+  background: transparent;
+  color: var(--color-danger);
+  font-size: 13px;
+  font-weight: 500;
+  border: 1px solid rgba(239, 68, 68, 0.3);
+}
+
+.leaveBtn:hover {
+  background: rgba(239, 68, 68, 0.1);
+}
+
+/* Game area center */
+.gameArea {
+  background: var(--color-surface);
+  border-radius: var(--radius-lg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  padding: 24px;
+}
+
+.waitingText {
+  color: var(--color-text-muted);
+  font-size: 16px;
+  text-align: center;
+}
+
+.countdown {
+  font-size: 64px;
+  font-weight: 700;
+  color: var(--color-primary);
+  animation: pulseCount 1s ease-in-out infinite;
+}
+
+@keyframes pulseCount {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.1); opacity: 0.8; }
+}
+
+.countdownLabel {
+  font-size: 16px;
+  color: var(--color-text-muted);
+  margin-top: 8px;
+}
+
+/* Chat panel */
+.chatPanel {
+  background: var(--color-surface);
+  border-radius: var(--radius-lg);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.chatMessages {
+  flex: 1;
+  overflow-y: auto;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.chatMsg {
+  font-size: 13px;
+  line-height: 1.5;
+  word-break: break-word;
+}
+
+.chatMsg .sender {
+  font-weight: 600;
+  color: var(--color-primary);
+  margin-right: 6px;
+}
+
+.chatMsg.system {
+  color: var(--color-text-muted);
+  font-style: italic;
+  font-size: 12px;
+}
+
+.chatInput {
+  display: flex;
+  padding: 8px;
+  border-top: 1px solid var(--color-border);
+  gap: 6px;
+}
+
+.chatInput input {
+  flex: 1;
+  padding: 8px 12px;
+  background: var(--color-bg);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  color: var(--color-text);
+  font-size: 13px;
+}
+
+.chatInput input:focus {
+  border-color: var(--color-primary);
+}
+
+.chatInput button {
+  padding: 8px 14px;
+  border-radius: var(--radius-sm);
+  background: var(--color-primary);
+  color: white;
+  font-weight: 600;
+  font-size: 13px;
+}

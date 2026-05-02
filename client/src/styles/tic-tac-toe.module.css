@@ -1,0 +1,133 @@
+.board {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 4px;
+  width: 300px;
+  height: 300px;
+}
+
+.cell {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 3rem;
+  font-weight: 700;
+  background: var(--color-surface-hover);
+  border-radius: var(--radius);
+  cursor: pointer;
+  transition: background 0.15s ease, transform 0.1s ease;
+  user-select: none;
+}
+
+.cell:hover:not(.taken):not(.disabled) {
+  background: rgba(59, 130, 246, 0.2);
+  transform: scale(1.03);
+}
+
+.cell.x {
+  color: var(--color-accent-x);
+}
+
+.cell.o {
+  color: var(--color-accent-o);
+}
+
+.cell.taken {
+  cursor: default;
+}
+
+.cell.disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+.cell.winning {
+  animation: winPulse 0.6s ease-in-out 3;
+  background: rgba(34, 197, 94, 0.25);
+}
+
+@keyframes winPulse {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.08);
+  }
+}
+
+/* Status */
+.status {
+  margin-top: 20px;
+  font-size: 16px;
+  font-weight: 600;
+  text-align: center;
+}
+
+.status.yourTurn {
+  color: var(--color-primary);
+}
+
+.status.opponentTurn {
+  color: var(--color-text-muted);
+}
+
+.status.win {
+  color: var(--color-success);
+}
+
+.status.lose {
+  color: var(--color-danger);
+}
+
+.status.draw {
+  color: var(--color-warning);
+}
+
+.status.spectator {
+  color: var(--color-text-muted);
+  font-style: italic;
+}
+
+/* Result overlay */
+.resultOverlay {
+  margin-top: 20px;
+  text-align: center;
+}
+
+.resultText {
+  font-size: 24px;
+  font-weight: 700;
+  margin-bottom: 16px;
+}
+
+.resultText.win {
+  color: var(--color-success);
+}
+
+.resultText.lose {
+  color: var(--color-danger);
+}
+
+.resultText.draw {
+  color: var(--color-warning);
+}
+
+.restartBtn {
+  padding: 10px 24px;
+  border-radius: var(--radius);
+  background: var(--color-primary);
+  color: white;
+  font-weight: 600;
+  font-size: 14px;
+}
+
+.restartBtn:hover {
+  background: var(--color-primary-hover);
+}
+
+.waitingOpponent {
+  margin-top: 8px;
+  font-size: 13px;
+  color: var(--color-text-muted);
+}
